@@ -1,241 +1,192 @@
 name: Mark Starkman
 title: Staff Software Engineer
-location: Lansdale, PA
+location: Lansdale, PA (Remote)
 linkedin: https://www.linkedin.com/in/mstarkman/
 
-summary: >-
-  Technically sophisticated, AI-forward engineering leader with extensive experience in application development, system
-  architecture, and project management, with deep understanding of industry best practices and emerging technologies.
-  Harnesses cutting-edge AI tools to supercharge productivity, writing and analyzing code at a dramatically accelerated
-  pace and engineering data-driven dashboards that surface team health, delivery metrics, and actionable insights to drive
-  sharper, faster leadership decisions. A hands-on champion of AI adoption who turns emerging technology into
-  measurable engineering and team velocity. Well-versed in leading cross-functional teams and defining strategic goals to
-  attain corporate mission and vision. Strong mentorship and collaboration abilities with focus on team growth and
-  development. Skilled troubleshooter; excels at analyzing code and engineering well-researched, cost-effective solutions.
-  Proficient in translating complex requirements into scalable, AI-powered, user-friendly applications.
+summary:
+  - >-
+    I'm a hands-on Staff Software Engineer, and I mostly work with Ruby on Rails. I like building tools that other
+    engineers use, and I like owning software long enough to see its positive effect on customers.
+  - >-
+    At PagerDuty, I work on the core Rails application that many of our teams share. Before that I was at Instructure,
+    where I led the work to stabilize a Rails service that gets millions of requests a day. It had been paging us
+    about three times a week. That dropped to near zero, and deploys took about half as long.
+  - >-
+    I was also a Senior Engineering Manager at Instructure for more than three years. I'm back to hands-on work now,
+    and I still mentor engineers through code review and early design discussions. I use AI tools like Claude Code to
+    understand code, write new code, triage bugs and improve reviews, and I set up guardrails that keep the code it
+    writes consistent.
 
 experience:
   - company: PagerDuty
     location: Remote
-    dates: 2026 – Present
     roles:
       - title: Staff Software Engineer
+        dates: January 2026 – Present
         summary: >-
-          Serve as Staff Engineer for the team maintaining the Ruby on Rails platform powering PagerDuty's primary
-          monolith. Operate as an individual contributor working across the many teams that contribute to the shared
-          codebase, acting as both hands-on engineer and mentor while guiding upfront design and architecture decisions
-          for the monolith.
+          Write code and guide architecture on the Ruby on Rails monolith that many PagerDuty teams share. Mentor
+          engineers at all levels to build their Ruby and Ruby on Rails expertise.
         highlights:
           - >-
-            Reduced incident MTTR by several minutes per incident by enabling 13 teams to own their own DataDog
-            monitoring across distinct areas of the Rails codebase, ensuring the correct team is alerted directly rather
-            than routing through a centralized team.
+            Reduced incident resolution time (MTTR) by several minutes per incident by enabling 13 teams to own their
+            Datadog monitoring. Alerts now go straight to the right team.
           - >-
-            Drove ongoing Ruby and Rails version upgrades for the core monolith, addressing security vulnerabilities and
-            modernizing the platform while reducing dependency risk across all contributing teams.
+            Architected a large refactoring of the monolith to make it safer for many teams to work in at once. Used
+            AI tools to find where data access and business logic needed to change.
           - >-
-            Leveraged AI tooling to analyze the codebase and identify opportunities to re-architect data access and
-            business logic, making the shared monolith easier and safer for many teams to work in concurrently.
-          - >-
-            Influenced engineering quality across teams through code reviews and upfront design and architecture guidance,
-            establishing patterns that scale across a large, multi-team codebase.
+            Led Ruby and Rails upgrades that fixed security vulnerabilities and lowered dependency risk for every team
+            in the codebase.
 
   - company: Instructure
     location: Remote
-    dates: 2021 – 2026
     roles:
       - title: Staff Software Engineer
+        dates: March 2025 – January 2026
         summary: >-
-          Led a service-wide stabilization effort for a critical service that operates in the Canvas ecosystem and that
-          receives millions of requests daily. The service was experiencing frequent crashes, unreliable deploys, and
-          regular PagerDuty alerts. I owned the technical strategy and execution to restore reliability, improve
-          performance, and establish sustainable operational practices across the team.
+          Led the rescue of a Ruby on Rails service in the Canvas ecosystem that students rely on to see their grades.
+          It gets millions of requests a day, and it was crashing often, failing deploys and paging the team about
+          three times a week.
         highlights:
           - >-
-            Stabilized a mission-critical Rails service, reducing production incidents from ~3 PagerDuty pages per week to
-            near zero and improving overall uptime to nearly 100%, ensuring consistent grade visibility for students.
+            Found the cause of the crashes: N+1 queries, and a recursive PostgreSQL query that returned too much data
+            and ran the Docker container out of memory. Fixed the N+1s and updated the recursive query to return only
+            the necessary data.
           - >-
-            Improved performance and deploy reliability by eliminating N+1 queries, rewriting inefficient recursive
-            database queries, optimizing PostgreSQL access patterns, and modifying deploy pipelines to run database
-            migrations only when required—cutting deploy times by ~50% and eliminating routine deploy failures.
+            Cut PagerDuty pages from about 3 a week to near zero and brought uptime to nearly 100%.
           - >-
-            Strengthened infrastructure resilience and security by automating the pausing of EC2 Auto Scaling events
-            during deploys, implementing AWS WAF protections to block harmful API traffic, and guiding team-wide
-            dependency upgrades to address critical and high-severity vulnerabilities.
+            Cut deploy times by about 50% and ended routine deploy failures by running database migrations only when
+            needed and pausing EC2 Auto Scaling during deploys.
           - >-
-            Advanced engineering effectiveness through AI-assisted workflows, actively integrating tools like Claude Code
-            into production development practices to accelerate code comprehension, generate high-quality test data, triage
-            bugs faster, and improve code reviews. This significantly increased individual velocity while raising overall
-            code quality and reliability across the team.
+            Maintained AWS infrastructure via Terraform, including the WAF that blocked harmful API traffic.
+          - >-
+            Used Claude Code to understand code, triage bugs, create test data and improve code reviews.
       - title: Senior Engineering Manager
+        dates: August 2021 – March 2025
         summary: >-
-          Contribute to team's distinction as one of most impactful engineering teams by directing seven Engineers,
-          emphasizing knowledge sharing through increased collaboration/pairing, team-driven process definition, goal
-          setting, and regular 1:1 meetings. Coordinate with senior leadership to execute engineering department's
-          strategic goals and objectives.
+          Managed the team behind Learning Tools Interoperability (LTI) in Canvas LMS as it went from five to nine
+          engineers.
         highlights:
           - >-
-            Positioned Canvas LMS as exemplary LTI platform by pioneering results-oriented team of seven Engineers,
-            propelling successful development, maintenance, and enrichment of Learning Tools Interoperability (LTI)
-            execution.
+            Cut unplanned work by more than 20% across seven services, including a GraphQL API gateway, by working
+            closely with a dedicated product manager.
           - >-
-            Led to significant decrease of over 20% in unplanned work by creating seamless coordination with dedicated
-            Product Manager, ensuring team's aligned with strategic objectives, specifically targeting seven standalone
-            services, encompassing GraphQL API Gateway, LTI Marketplace, and Canvas LMS Live Events system.
+            Led a large refactoring of how LTI tools are configured in Canvas, which made it easier for schools to
+            adopt them.
           - >-
-            Promoted equity and efficiency in assessment of candidates across diverse time zones and continents in
-            partnership with Budapest-based Director of Engineering to modernize, optimize, and standardize interview
-            procedures for global engineering organizations.
-          - >-
-            Minimized incident overhead and improved incident resolution for entire engineering organization by working
-            closely with engineering operations team to evaluate, validate, and implement an Incident Response system as
-            key member of incident commander on-call rotation.
+            Helped choose and roll out an incident response system for all of engineering, joined the incident
+            commander on-call rotation, and standardized interviews across global teams.
 
   - company: FireHydrant
     location: Remote
-    dates: 2020 – 2021
     roles:
       - title: Site Reliability Engineer
-        summary: >-
-          Led the initiative to develop and implement new features and bug fixes at every layer of development stack,
-          including Ruby on Rails, PostgreSQL, React, and HTML/CSS. Used performance tuning techniques to rectify
-          long-running queries and pervasive N+1 query inefficiencies, resulting in heightened system responsiveness and
-          overall performance.
+        dates: March 2020 – August 2021
         highlights:
           - >-
-            Enhanced main application's observability through meticulous integration of robust observability framework
-            centered around Datadog by guiding development and employment of initial SRE practice at FireHydrant.
+            Guided the company's first Site Reliability Engineering (SRE) practice. Set up observability around
+            Datadog and built dashboards for team health and delivery.
           - >-
-            Transformed development process for increased productivity by elevating engineer experience through
-            optimization of Docker/Docker Compose development environment, enabling greater configuration and harnessing
-            capabilities of Make to full potential.
+            Maintained Google Cloud (GCP) infrastructure via Terraform.
           - >-
-            Augmented overall system reliability and efficiency by actively engaging with diverse engineering teams and
-            projects, ensuring integration of practices for logging, error management, and communication with 3rd-party
-            APIs.
+            Built features in Ruby on Rails, PostgreSQL and React, fixed slow queries, and improved the Docker Compose
+            development setup.
 
   - company: SaneBox
     location: Remote
-    dates: 2017 – 2020
     roles:
       - title: Senior Staff Software Engineer
-        summary: >-
-          Leveraged tech stack consisting of Ruby on Rails, JavaScript, React, and Angular.js to deliver user-centric
-          design and optimize application functionality. Designed and engineered fully functional help docs CMS system,
-          facilitating creation and publication of markdown-based documents by liaising with support team to assure
-          availability to public internet.
+        dates: October 2017 – February 2020
         highlights:
           - >-
-            Employed Ruby on Rails for back-end implementation, integrated Algolia to enable efficient search
-            capabilities, and employed vanilla JS for responsive presentation of search results.
+            Built the public help documentation system with Ruby on Rails, JavaScript and Algolia search, working with
+            the support team.
           - >-
-            Coordinated modifications across all layers of technology stack, including mail processing daemons, Ruby on
-            Rails API, and Angular/React-based UI code.
-          - >-
-            Introduced customer-centric new features, including innovative Do Not Disturb capability, allowing users to
-            temporarily hide email content and restore to inbox as desired.
-          - >-
-            Maintained, extended, and devised customer-facing web applications with direct cooperation with in-house UI/UX
-            Designers and Front-End Developers to provide seamless user experience.
+            Shipped the Do Not Disturb feature, which hides email for a while and then returns it to the inbox. Worked
+            across mail processing, the Rails API and the React and AngularJS front end.
 
-  - company: Homepolish, Inc.
-    location: New York, NY (Remote)
-    dates: 2016 – 2017
+  - company: Homepolish
+    location: Remote
     roles:
       - title: Engineering Tech Lead
-        summary: >-
-          Mentored front-end team in formation of modern front-end infrastructure for client-facing tools. Dedicated
-          efforts to onboard and nurture engineers within newly formulated front-end team, fostering professional growth
-          and development. Built applications using Ruby on Rails, JavaScript and React, cultivating seamless communication
-          with GraphQL API back-end through Apollo Client tools and Redux.
+        dates: August 2016 – October 2017
         highlights:
           - >-
-            Engaged in product engineering team's activities, playing key role in augmenting and sustaining Ruby on Rails,
-            JavaScript, and PostgreSQL applications.
+            Mentored and onboarded a new front-end team working in React and Redux with a GraphQL API.
           - >-
-            Introduced new features in maintainable and performant manner, keeping pace with changing business landscape.
-          - >-
-            Streamlined system by integrating third-party tools, such as Segment and Mixpanel for robust event tracking.
-          - >-
-            Lessened workload on product engineering team by externalizing email processing using Iterable to prioritize
-            delivery of proprietary business functionality in more timely manner.
-          - >-
-            Mentored and guided junior team members by conducting thorough code reviews, engaging in pair programming
-            sessions, and facilitating upfront design discussions.
+            Built features in Ruby on Rails and PostgreSQL, and moved email processing to Iterable so product
+            engineers could spend their time on the product.
 
-additional_experience:
-  - title: Senior Software Developer
-    company: Intellum Inc.
-    location: Atlanta, GA (Remote)
+earlier_experience:
+  - company: Intellum
+    title: Senior Software Developer
+    dates: May 2015 – July 2016
     summary: >-
-      Developed and maintained flagship learning management system product written in Ruby on Rails with PostgreSQL
-      database back-end, significantly enhancing functionality to better align with customer needs.
-  - title: Senior Staff Scientist
-    company: SaneBox
-    location: Remote
+      led development of a learning management system in Ruby on Rails and PostgreSQL, introduced CI/CD, and
+      supervised maintenance of a social networking product built with Node.js and MongoDB.
+  - company: SaneBox
+    title: Senior Staff Scientist
+    dates: September 2014 – May 2015
     summary: >-
-      Reduced downtime and prioritized customer satisfaction for sustained business success by offering on-call support and
-      ensuring uninterrupted account connectivity and email processing from associated email servers.
-  - title: Senior Engineer
-    company: General Assembly
-    location: New York, NY (Remote)
+      built the daily email digest page with Ruby on Rails and AngularJS, added support for a new email protocol, and
+      took on-call shifts.
+  - company: General Assembly
+    title: Senior Engineer
+    dates: June 2013 – September 2014
     summary: >-
-      Directed initiatives to transition AWS infrastructure to Heroku in close partnership with engineering team,
-      streamlining operational processes. Created new applications following principles of twelve-factor apps, guaranteeing
-      effortless deployment on Heroku platform.
-  - title: Senior Engineer
-    company: Articulate
-    location: New York, NY (Remote)
+      led development of Ruby on Rails applications and the move from AWS to Heroku.
+  - company: Articulate
+    title: Senior Engineer
+    dates: November 2011 – June 2013
     summary: >-
-      Joined forces with development teams to deploy applications on EngineYard, Heroku, Amazon EC2, and Microsoft Azure as
-      a member of the operations team.
-  - { title: Senior Developer, company: Gannett Fleming, location: "Valley Forge, PA" }
-  - { title: Senior Database Developer/Administrator, company: Activant Solutions, location: "Yardley, PA" }
-  - { title: Development Manager, company: Metavante Lending Solutions, location: "Chesterbrook, PA" }
-  - { title: Senior Programmer Analyst, company: Harte-Hanks, location: "Langhorne, PA" }
-  - { title: Lead Consultant, company: "Aspect Consulting, Inc.", location: "Blue Bell, PA" }
-  - { title: Oracle Database Administrator, company: Penn Mutual Life Insurance, location: "Horsham, PA" }
-  - { title: Lead Database Administrator, company: Fiserv Securities, location: "Philadelphia, PA" }
-  - { title: Developer & Database Administrator, company: "Stores Automated Systems, Inc.", location: "Bristol, PA" }
-  - { title: Consultant, company: Integrated System Consulting Group, location: "Wayne, PA" }
-  - { title: Associate Systems Engineer, company: Lockheed Martin Corporation, location: "King of Prussia, PA" }
+      worked with development teams to deploy applications on Amazon EC2, Heroku and Microsoft Azure.
+
+before_2011:
+  - { title: Senior Developer, company: Gannett Fleming }
+  - { title: Senior Database Developer/Administrator, company: Activant Solutions }
+  - { title: Development Manager, company: Metavante Lending Solutions }
+  - { title: Senior Programmer Analyst, company: Harte-Hanks }
+  - { title: Lead Consultant, company: Aspect Consulting }
+  - { title: Oracle Database Administrator, company: Penn Mutual Life Insurance }
+  - { title: Lead Database Administrator, company: Fiserv Securities }
+  - { title: Developer and Database Administrator, company: Stores Automated Systems }
+  - { title: Consultant, company: Integrated Systems Consulting Group }
+  - { title: Associate Systems Engineer, company: Lockheed Martin }
 
 education:
   - degree: Bachelor of Science in Electrical Engineering
     school: University of Pittsburgh
-    location: Pittsburgh, PA
 
 skills:
   - group: Languages
-    items: [Ruby, JavaScript, SQL, TypeScript]
+    items: [Ruby, JavaScript, TypeScript, SQL]
   - group: Back end
     items: [Ruby on Rails, Node.js]
   - group: Front end
     items: [React, Redux, HTML/CSS]
   - group: Databases
-    items: [PostgreSQL, Redis, query and performance tuning]
+    items: [PostgreSQL, Redis, Query and performance tuning]
   - group: Cloud and delivery
-    items: [AWS, Docker, Terraform, GitHub Actions, CI/CD]
-  - group: Reliability
+    items: [AWS, Google Cloud (GCP), Docker, Terraform, GitHub Actions, CI/CD]
+  - group: Monitoring
     items: [Datadog, PagerDuty]
   - group: AI tools
-    items: [Claude Code]
+    items: ["Claude Code (writing new code, custom skills, guardrails for consistent code)"]
 
 # Written as they read mid-sentence. The site capitalizes the first letter of each one.
 practices:
   - software architecture
+  - Site Reliability Engineering (SRE)
   - API design
-  - site reliability engineering
-  - observability
-  - incident response
-  - developer tooling
-  - code review and mentoring
-  - hiring and interviewing
+  - Developer tooling
+  - Observability
+  - Incident response
+  - Code review and mentoring
+  - Hiring and interviewing
 
 volunteer:
   - organization: The ManKind Project
     title: Board of Trustees
-    roles: [Area Steward]
+    roles: Area Steward
   - organization: The ManKind Project of Philadelphia
-    title: Board of Trustees Member
-    roles: [I-Group Co-Chair, Area Administrator]
+    title: Board of Trustees
+    roles: I-Group Co-Chair and Area Administrator
