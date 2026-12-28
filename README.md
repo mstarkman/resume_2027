@@ -1,0 +1,31 @@
+# Resume
+
+Mark Starkman's resume, at <https://resume-2027.markstarkman.com>. One YAML file becomes a static page and a downloadable PDF, built with [Eleventy](https://www.11ty.dev), [Tailwind CSS](https://tailwindcss.com) and [Playwright](https://playwright.dev).
+
+## Getting started
+
+You need [just](https://just.systems) and Node 24 (`mise install`).
+
+```sh
+just setup   # install dependencies and create .env
+just dev     # http://localhost:8080
+```
+
+Run `just` to see every command. `just dev` doesn't build the PDF; use `just pdf` for that.
+
+## Editing
+
+- **Content:** `src/_data/resume.yaml`
+- **Layout:** `src/index.njk`, which the PDF also uses through Tailwind's `print:` classes
+- **Email and phone:** `RESUME_EMAIL` and `RESUME_PHONE`, in `.env` locally and as build variables in Coolify. This repo is public, so never commit them.
+
+## Privacy
+
+Email, phone and the PDF link are encoded in the HTML and appear when a visitor clicks. `robots.txt` and response headers ask all crawlers to stay away, and `nginx.conf` refuses known AI crawlers. This stops casual scraping, not a determined scraper.
+
+## Deployment
+
+Pushing to `main` deploys: once the build passes, `.github/workflows/ci.yml` calls Coolify, which builds the `Dockerfile`. The job needs two repository secrets:
+
+- `COOLIFY_WEBHOOK`: the app's Deploy Webhook URL, from its **Webhooks** page in Coolify
+- `COOLIFY_TOKEN`: a Coolify API token with only the `deploy` permission

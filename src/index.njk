@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
+    <title>{{ resume.name }} Resume</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/site.css">
+  </head>
+  {%- macro heading(text) %}
+  <h2 class="mb-4 border-b border-neutral-200 pb-1 text-lg font-semibold text-brand break-after-avoid print:mb-2">{{ text }}</h2>
+  {%- endmacro %}
+  <body class="bg-white text-neutral-800 antialiased">
+    <main class="mx-auto max-w-3xl space-y-10 px-5 py-10 leading-relaxed sm:px-8 sm:py-16 print:max-w-none print:space-y-4 print:p-0 print:leading-snug">
+      <header>
+        <h1 class="text-4xl font-bold tracking-tight text-black">{{ resume.name }}</h1>
+        <p class="mt-1 text-xl text-brand">{{ resume.title }}</p>
+        <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 print:mt-2">
+          <span>{{ resume.location }}</span>
+          <a href="{{ resume.linkedin }}">{{ resume.linkedin | replace("https://www.", "") }}</a>
+          {%- if contact.email and contact.phone %}
+          <button id="reveal" type="button" class="cursor-pointer rounded border border-brand px-3 py-1.5 font-medium text-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand print:hidden">Show contact info and PDF</button>
+          <span id="contact" hidden tabindex="-1" class="flex flex-wrap items-center gap-x-5 gap-y-2 outline-none [&[hidden]]:hidden" data-e="{{ contact.email | obscure }}" data-p="{{ contact.phone | obscure }}" data-f="{{ contact.pdf | obscure }}">
+            <a id="email"></a>
+            <a id="phone"></a>
+            <a id="pdf" download class="font-medium print:hidden">Download PDF</a>
+          </span>
+          <noscript>Turn on JavaScript to see my email and phone, or message me on LinkedIn.</noscript>
+          {%- endif %}
+        </div>
+      </header>
+
+      <p>{{ resume.summary }}</p>
+
+      <section>
+        {{ heading("Professional Experience") }}
+        <div class="space-y-8 print:space-y-4">
+          {%- for job in resume.experience %}
+          <article>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 break-after-avoid">
+              <h3 class="text-lg font-semibold text-black">{{ job.company }}<span class="font-normal text-neutral-600">, {{ job.location }}</span></h3>
+              <p class="text-neutral-600">{{ job.dates }}</p>
+            </div>
+            <div class="space-y-5 print:space-y-3">
+              {%- for role in job.roles %}
+              <div>
+                <h4 class="font-semibold break-after-avoid">{{ role.title }}</h4>
+                <p class="mt-1 break-inside-avoid">{{ role.summary }}</p>
+                <ul class="mt-2 list-disc space-y-1.5 pl-5 marker:text-neutral-400 print:mt-1 print:space-y-0.5">
+                  {%- for item in role.highlights %}
+                  <li class="break-inside-avoid">{{ item }}</li>
+                  {%- endfor %}
+                </ul>
+              </div>
+              {%- endfor %}
+            </div>
+          </article>
+          {%- endfor %}
+        </div>
+      </section>
+
+      <section>
+        {{ heading("Additional Experience") }}
+        <ul class="space-y-3 print:space-y-1">
+          {%- for job in resume.additional_experience %}
+          <li class="break-inside-avoid"><span class="font-semibold text-black">{{ job.title }}</span>, {{ job.company }}, {{ job.location }}
+            {%- if job.summary %}<p>{{ job.summary }}</p>{% endif %}</li>
+          {%- endfor %}
+        </ul>
+      </section>
+
+      <section class="break-inside-avoid">
+        {{ heading("Education") }}
+        {%- for school in resume.education %}
+        <p><span class="font-semibold text-black">{{ school.degree }}</span>, {{ school.school }}, {{ school.location }}</p>
+        {%- endfor %}
+      </section>
+
+      <section class="break-inside-avoid">
+        {{ heading("Technical Skills") }}
+        <p>{{ resume.skills | join(", ") }}</p>
+      </section>
+
+      <section class="break-inside-avoid">
+        {{ heading("Volunteer Experience") }}
+        <ul class="space-y-1">
+          {%- for role in resume.volunteer %}
+          <li><span class="font-semibold text-black">{{ role.title }}</span>, {{ role.organization }}</li>
+          {%- endfor %}
+        </ul>
+      </section>
+    </main>
+
+    {%- if contact.email and contact.phone %}
+    <script>
+      {
+        const byId = (id) => document.getElementById(id);
+        const decode = (value) => atob([...value].reverse().join(""));
+        byId("reveal").addEventListener("click", (event) => {
+          if (!event.isTrusted) return; // ignore clicks made by scripts
+          const box = byId("contact");
+          const email = decode(box.dataset.e);
+          const phone = decode(box.dataset.p);
+          byId("email").textContent = email;
+          byId("email").href = "mailto:" + email;
+          byId("phone").textContent = phone;
+          byId("phone").href = "tel:+1" + phone.replace(/\D/g, "");
+          byId("pdf").href = encodeURI(decode(box.dataset.f));
+          byId("reveal").hidden = true;
+          byId("reveal").style.display = "none";
+          box.hidden = false;
+          box.focus();
+        });
+      }
+    </script>
+    {%- endif %}
+  </body>
+</html>

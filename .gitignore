@@ -1,0 +1,9 @@
+node_modules/
+_site/
+
+# Contact info: this repo is public
+.env
+
+# Override the global gitignore
+!justfile
+!mise.toml

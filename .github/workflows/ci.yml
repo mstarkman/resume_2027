@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # The image build also builds the PDF and runs scripts/check.mjs.
+      - name: Build the production image
+        run: |
+          docker build -t resume-2027 \
+            --build-arg RESUME_EMAIL=ci@example.com \
+            --build-arg RESUME_PHONE="(555) 555-0100" .
+
+      - name: Check that nginx accepts its config
+        run: docker run --rm resume-2027 nginx -t
+
+  deploy:
+    # Deploy each push to main, but only once the build above has passed.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [ build ]
+    runs-on: ubuntu-latest
+    # One deploy at a time. GitHub keeps only the newest waiting run and drops older waiting ones.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+
+    steps:
+      - name: Ask Coolify to deploy
+        env:
+          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$COOLIFY_WEBHOOK" ] || [ -z "$COOLIFY_TOKEN" ]; then
+            echo "::error::Set the COOLIFY_WEBHOOK and COOLIFY_TOKEN repository secrets (see README.md)."
+            exit 1
+          fi
+
+          # Coolify builds whatever is at the head of main, not this run's commit. If main has
+          # moved on, skip: that commit's own run deploys it once its build passes.
+          head_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          if [ "$head_sha" != "$GITHUB_SHA" ]; then
+            echo "::notice::main is now at $head_sha, newer than $GITHUB_SHA. Skipping."
+            exit 0
+          fi
+
+          curl --fail-with-body --silent --show-error --max-time 60 \
+            --request POST "$COOLIFY_WEBHOOK" \
+            --header "Authorization: Bearer $COOLIFY_TOKEN"
