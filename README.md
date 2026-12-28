@@ -17,6 +17,8 @@ Run `just` to see every command. `just dev` doesn't build the PDF; use `just pdf
 
 - **Content:** `src/_data/resume.yaml`
 - **Layout:** `src/index.njk`, which the PDF also uses through Tailwind's `print:` classes
+- **Colors, font and page margins:** `src/css/site.css`
+- **Favicon:** `src/icons/`. The `.ico` and `.png` are exported from `favicon.svg`, so replace all three together.
 - **Email and phone:** `RESUME_EMAIL` and `RESUME_PHONE`, in `.env` locally and as build variables in Coolify. This repo is public, so never commit them.
 
 ## Privacy

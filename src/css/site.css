@@ -2,26 +2,44 @@
 
 /* Bundled so the PDF looks the same whichever machine builds it. */
 @font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter.woff2") format("woff2");
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  /* Lantern's accent: Tailwind's indigo-600. */
-  --color-brand: var(--color-indigo-600);
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  /* The blue of the panel and headings. */
+  --color-brand: #123a63;
 }
+
+/* Screens wide enough for the panel to sit beside the resume. Never applies to paper. */
+@custom-variant wide (@media screen and (width >= 60rem));
 
 @layer base {
   a {
-    @apply text-brand underline-offset-4 hover:underline;
+    @apply underline underline-offset-4 hover:decoration-2;
   }
+}
+
+/* Paper and the PDF: the blue band fills the top of page 1, and later pages get a normal margin. */
+@page {
+  size: Letter;
+  margin: 0.6in 0 0.65in;
+}
+
+@page :first {
+  margin-top: 0;
 }
 
 @media print {
   html {
     font-size: 12px;
+    print-color-adjust: exact;
+  }
+
+  a {
+    text-decoration: none;
   }
 }

@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "3.2.0",
-    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/hanken-grotesk": "6.0.1",
     "@tailwindcss/cli": "4.3.5",
     "playwright": "1.66.1",
     "tailwindcss": "4.3.5",
