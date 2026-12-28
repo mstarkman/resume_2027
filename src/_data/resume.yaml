@@ -22,9 +22,9 @@ experience:
       - title: Staff Software Engineer
         summary: >-
           Serve as Staff Engineer for the team maintaining the Ruby on Rails platform powering PagerDuty's primary
-          monolith, which handles 96% of all web traffic. Operate as an individual contributor working across the many
-          teams that contribute to the shared codebase, acting as both hands-on engineer and mentor while guiding upfront
-          design and architecture decisions for the monolith.
+          monolith. Operate as an individual contributor working across the many teams that contribute to the shared
+          codebase, acting as both hands-on engineer and mentor while guiding upfront design and architecture decisions
+          for the monolith.
         highlights:
           - >-
             Reduced incident MTTR by several minutes per incident by enabling 13 teams to own their own DataDog
