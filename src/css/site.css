@@ -10,8 +10,8 @@
 
 @theme {
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-  /* The panel and headings: oklch(45.7% 0.24 277.023). */
-  --color-brand: var(--color-indigo-700);
+  /* The panel and headings: oklch(39.8% 0.195 277.366). */
+  --color-brand: var(--color-indigo-800);
 }
 
 /* Screens wide enough for the panel to sit beside the resume. Never applies to paper. */
