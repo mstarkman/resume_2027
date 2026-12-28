@@ -41,6 +41,16 @@
       </header>
 
       <aside class="order-3 space-y-8 bg-brand px-6 py-10 wide:space-y-5 wide:pt-7 wide:text-[0.9375rem] wide:leading-normal text-white sm:px-10 wide:px-9 wide:pb-8 print:space-y-5 print:bg-transparent print:px-[0.7in] print:pt-5 print:pb-0 print:text-neutral-800">
+        {#- The PDF lists the practices under Technical Skills instead. #}
+        <section class="print:hidden">
+          {{ panelHeading("Engineering Practices") }}
+          <ul>
+            {%- for practice in resume.practices %}
+            <li>{{ practice }}</li>
+            {%- endfor %}
+          </ul>
+        </section>
+
         <section class="break-inside-avoid">
           {{ panelHeading("Education") }}
           {%- for school in resume.education %}
@@ -72,6 +82,10 @@
       <section class="break-inside-avoid">
         {{ heading("Technical Skills") }}
         <dl class="grid gap-x-6 gap-y-2.5 sm:grid-cols-[10rem_minmax(0,1fr)] print:grid-cols-[10rem_minmax(0,1fr)] print:gap-y-0.5">
+          <div class="hidden print:contents">
+            <dt class="font-bold">Engineering practices</dt>
+            <dd>{{ resume.practices | join(", ") | capitalize }}</dd>
+          </div>
           {%- for skill in resume.skills %}
           <div class="sm:contents print:contents">
             <dt class="font-bold">{{ skill.group }}</dt>

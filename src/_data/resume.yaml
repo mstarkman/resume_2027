@@ -222,6 +222,12 @@ skills:
   - group: AI tools
     items: [Claude Code]
 
+practices:
+  - Software architecture
+  - Site reliability engineering
+  - Observability
+  - Code review and mentoring
+
 volunteer:
   - organization: The ManKind Project
     title: Board of Trustees
