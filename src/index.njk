@@ -46,7 +46,7 @@
           {{ panelHeading("Engineering Practices") }}
           <ul>
             {%- for practice in resume.practices %}
-            <li>{{ practice }}</li>
+            <li class="first-letter:uppercase">{{ practice }}</li>
             {%- endfor %}
           </ul>
         </section>
@@ -84,7 +84,7 @@
         <dl class="grid gap-x-6 gap-y-2.5 sm:grid-cols-[10rem_minmax(0,1fr)] print:grid-cols-[10rem_minmax(0,1fr)] print:gap-y-0.5">
           <div class="hidden print:contents">
             <dt class="font-bold">Engineering practices</dt>
-            <dd>{{ resume.practices | join(", ") | capitalize }}</dd>
+            <dd class="first-letter:uppercase">{{ resume.practices | join(", ") }}</dd>
           </div>
           {%- for skill in resume.skills %}
           <div class="sm:contents print:contents">

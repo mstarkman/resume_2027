@@ -205,28 +205,32 @@ education:
     school: University of Pittsburgh
     location: Pittsburgh, PA
 
-# Every entry here is named in the resume above or was already on the original skills list.
 skills:
   - group: Languages
     items: [Ruby, JavaScript, SQL, TypeScript]
   - group: Back end
-    items: [Ruby on Rails, GraphQL]
+    items: [Ruby on Rails, Node.js]
   - group: Front end
     items: [React, Redux, Apollo Client, HTML/CSS]
   - group: Databases
-    items: [PostgreSQL, query and performance tuning]
+    items: [PostgreSQL, Redis, query and performance tuning]
   - group: Cloud and delivery
-    items: [AWS, Heroku, Docker, Terraform, CI/CD]
+    items: [AWS, Docker, Terraform, GitHub Actions, CI/CD]
   - group: Reliability
-    items: [Datadog, incident response]
+    items: [Datadog]
   - group: AI tools
     items: [Claude Code]
 
+# Written as they read mid-sentence. The site capitalizes the first letter of each one.
 practices:
-  - Software architecture
-  - Site reliability engineering
-  - Observability
-  - Code review and mentoring
+  - software architecture
+  - API design
+  - site reliability engineering
+  - observability
+  - incident response
+  - developer tooling
+  - code review and mentoring
+  - hiring and interviewing
 
 volunteer:
   - organization: The ManKind Project
