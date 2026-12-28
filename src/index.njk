@@ -19,7 +19,7 @@
   <body class="bg-white leading-relaxed text-neutral-800 antialiased flex flex-col wide:grid wide:grid-cols-[19rem_minmax(0,1fr)] wide:items-start print:leading-snug">
     {#- On wide screens the header and aside form one panel that stays put while the resume scrolls.
         Everywhere else the wrapper disappears, and the order-* classes put the resume between them. #}
-    <div class="contents wide:sticky wide:top-0 wide:block wide:h-screen wide:overflow-y-auto wide:bg-brand">
+    <div class="contents wide:sticky wide:top-0 wide:block wide:h-screen wide:overflow-y-auto wide:[scrollbar-width:none] wide:[&::-webkit-scrollbar]:hidden wide:bg-brand">
       <header class="order-1 bg-brand px-6 py-10 text-white sm:px-10 wide:px-9 wide:pt-8 wide:pb-0 print:flex print:items-center print:justify-between print:px-[0.7in] print:py-[0.3in]">
         <div>
           <h1 class="text-5xl leading-none wide:text-[2.75rem] font-bold tracking-tight">{{ resume.name }}</h1>
