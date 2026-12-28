@@ -44,7 +44,7 @@
         {#- The PDF lists the practices under Skills instead. #}
         <section class="print:hidden">
           {{ panelHeading("Engineering Practices") }}
-          <ul>
+          <ul class="list-disc space-y-0.5 pl-4 marker:text-white/35">
             {%- for practice in resume.practices %}
             <li>{{ practice }}</li>
             {%- endfor %}
