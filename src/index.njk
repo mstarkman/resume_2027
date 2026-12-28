@@ -46,7 +46,7 @@
           {{ panelHeading("Engineering Practices") }}
           <ul>
             {%- for practice in resume.practices %}
-            <li class="first-letter:uppercase">{{ practice }}</li>
+            <li>{{ practice }}</li>
             {%- endfor %}
           </ul>
         </section>
@@ -97,7 +97,7 @@
           {%- endfor %}
           <div class="hidden print:contents">
             <dt class="font-bold">Engineering practices</dt>
-            <dd class="first-letter:uppercase">{{ resume.practices | join(", ") }}</dd>
+            <dd>{{ resume.practices | join(", ") }}</dd>
           </div>
         </dl>
       </section>

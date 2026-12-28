@@ -172,9 +172,8 @@ skills:
   - group: AI tools
     items: ["Claude Code (writing new code, custom skills, guardrails for consistent code)"]
 
-# Written as they read mid-sentence. The site capitalizes the first letter of each one.
 practices:
-  - software architecture
+  - Software architecture
   - Site Reliability Engineering (SRE)
   - API design
   - Developer tooling
