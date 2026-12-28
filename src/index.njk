@@ -11,16 +11,16 @@
     <link rel="stylesheet" href="/css/site.css">
   </head>
   {%- macro heading(text) %}
-  <h2 class="mb-6 text-2xl font-bold text-brand break-after-avoid print:mb-2 print:text-xl">{{ text }}</h2>
+  <h2 class="mb-6 text-2xl font-bold text-brand break-after-avoid print:mb-1 print:text-xl">{{ text }}</h2>
   {%- endmacro %}
   {%- macro panelHeading(text) %}
-  <h2 class="mb-2 text-lg font-bold wide:mb-1 print:text-xl print:text-brand break-after-avoid">{{ text }}</h2>
+  <h2 class="mb-2 text-lg font-bold wide:mb-1 print:mb-1 print:text-xl print:text-brand break-after-avoid">{{ text }}</h2>
   {%- endmacro %}
   <body class="bg-white leading-relaxed text-neutral-800 antialiased flex flex-col wide:grid wide:grid-cols-[19rem_minmax(0,1fr)] wide:items-start print:leading-snug">
     {#- On wide screens the header and aside form one panel that stays put while the resume scrolls.
         Everywhere else the wrapper disappears, and the order-* classes put the resume between them. #}
-    <div class="contents wide:sticky wide:top-0 wide:block wide:h-screen wide:overflow-y-auto wide:bg-brand">
-      <header class="order-1 bg-brand px-6 py-10 text-white sm:px-10 wide:px-9 wide:pt-10 wide:pb-0 print:flex print:items-center print:justify-between print:px-[0.7in] print:py-[0.4in]">
+    <div class="contents wide:sticky wide:top-0 wide:block wide:h-screen wide:overflow-y-auto wide:[scrollbar-width:none] wide:[&::-webkit-scrollbar]:hidden wide:bg-brand">
+      <header class="order-1 bg-brand px-6 py-10 text-white sm:px-10 wide:px-9 wide:pt-8 wide:pb-0 print:flex print:items-center print:justify-between print:px-[0.7in] print:py-[0.3in]">
         <div>
           <h1 class="text-5xl leading-none wide:text-[2.75rem] font-bold tracking-tight">{{ resume.name }}</h1>
           <p class="mt-4 text-xl print:mt-2">{{ resume.title }}</p>
@@ -40,11 +40,11 @@
         </div>
       </header>
 
-      <aside class="order-3 space-y-8 bg-brand px-6 py-10 wide:space-y-5 wide:pt-7 wide:text-[0.9375rem] wide:leading-normal text-white sm:px-10 wide:px-9 wide:pb-8 print:space-y-5 print:bg-transparent print:px-[0.7in] print:pt-5 print:pb-0 print:text-neutral-800">
-        {#- The PDF lists the practices under Technical Skills instead. #}
+      <aside class="order-3 space-y-8 bg-brand px-6 py-10 wide:space-y-4 wide:pt-6 wide:text-[0.9375rem] wide:leading-snug text-white sm:px-10 wide:px-9 wide:pb-6 print:space-y-3 print:bg-transparent print:px-[0.7in] print:pt-4 print:pb-0 print:text-neutral-800">
+        {#- The PDF lists the practices under Skills instead. #}
         <section class="print:hidden">
           {{ panelHeading("Engineering Practices") }}
-          <ul>
+          <ul class="list-disc space-y-0.5 pl-4 marker:text-white/35">
             {%- for practice in resume.practices %}
             <li>{{ practice }}</li>
             {%- endfor %}
@@ -56,19 +56,19 @@
           {%- for school in resume.education %}
           <p>
             <span class="block font-bold text-balance print:inline">{{ school.degree }}</span><span class="hidden print:inline">,</span>
-            <span class="block print:inline">{{ school.school }}, <span class="whitespace-nowrap">{{ school.location }}</span></span>
+            <span class="block print:inline">{{ school.school }}</span>
           </p>
           {%- endfor %}
         </section>
 
         <section class="break-inside-avoid">
-          {{ panelHeading("Volunteer Experience") }}
-          <ul class="space-y-3 print:space-y-1">
+          {{ panelHeading("Volunteering") }}
+          <ul class="space-y-3 wide:space-y-2 print:space-y-1">
             {%- for entry in resume.volunteer %}
             <li>
-              <span class="block font-bold text-balance print:inline">{{ entry.organization }}</span><span class="hidden print:inline">,</span>
-              <span class="block print:inline">{{ entry.title }}</span><span class="hidden print:inline">:</span>
-              <span class="block text-balance print:inline">{{ entry.roles | join(", ") }}</span>
+              <span class="block font-bold text-balance print:inline">{{ entry.organization }}</span><span class="hidden print:inline">:</span>
+              <span class="block print:inline">{{ entry.title }}</span><span class="hidden print:inline">,</span>
+              <span class="block text-balance print:inline">{{ entry.roles }}</span>
             </li>
             {%- endfor %}
           </ul>
@@ -76,39 +76,48 @@
       </aside>
     </div>
 
-    <main class="max-w-4xl space-y-12 px-6 py-10 sm:px-10 order-2 wide:px-16 wide:py-10 print:max-w-none print:space-y-5 print:px-[0.7in] print:pt-6 print:pb-0">
-      <p class="text-lg print:text-base">{{ resume.summary }}</p>
+    <main class="max-w-4xl space-y-12 px-6 py-10 sm:px-10 order-2 wide:px-16 wide:py-10 print:max-w-none print:space-y-4 print:px-[0.7in] print:pt-5 print:pb-0">
+      <section>
+        {{ heading("Summary") }}
+        <div class="space-y-4 text-lg print:space-y-1.5 print:text-base">
+          {%- for paragraph in resume.summary %}
+          <p>{{ paragraph }}</p>
+          {%- endfor %}
+        </div>
+      </section>
 
       <section class="break-inside-avoid">
-        {{ heading("Technical Skills") }}
+        {{ heading("Skills") }}
         <dl class="grid gap-x-6 gap-y-2.5 sm:grid-cols-[10rem_minmax(0,1fr)] print:grid-cols-[10rem_minmax(0,1fr)] print:gap-y-0.5">
-          <div class="hidden print:contents">
-            <dt class="font-bold">Engineering practices</dt>
-            <dd>{{ resume.practices | join(", ") | capitalize }}</dd>
-          </div>
           {%- for skill in resume.skills %}
           <div class="sm:contents print:contents">
             <dt class="font-bold">{{ skill.group }}</dt>
             <dd>{{ skill.items | join(", ") }}</dd>
           </div>
           {%- endfor %}
+          <div class="hidden print:contents">
+            <dt class="font-bold">Engineering practices</dt>
+            <dd>{{ resume.practices | join(", ") }}</dd>
+          </div>
         </dl>
       </section>
 
       <section>
-        {{ heading("Professional Experience") }}
-        <div class="space-y-10 print:space-y-4">
+        {{ heading("Experience") }}
+        <div class="space-y-10 print:space-y-3">
           {%- for job in resume.experience %}
           <article>
-            <div class="flex flex-wrap items-baseline justify-between gap-x-4 break-after-avoid">
-              <h3 class="text-xl font-bold text-black print:text-lg">{{ job.company }}<span class="font-normal text-neutral-600">, {{ job.location }}</span></h3>
-              <p class="text-neutral-600">{{ job.dates }}</p>
-            </div>
+            <h3 class="text-xl font-bold text-black break-after-avoid print:text-lg">{{ job.company }}<span class="font-normal text-neutral-600">, {{ job.location }}</span></h3>
             <div class="space-y-5 print:space-y-3">
               {%- for role in job.roles %}
               <div>
-                <h4 class="font-bold break-after-avoid">{{ role.title }}</h4>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 break-after-avoid">
+                  <h4 class="font-bold">{{ role.title }}</h4>
+                  <p class="text-neutral-600">{{ role.dates }}</p>
+                </div>
+                {%- if role.summary %}
                 <p class="mt-1 break-inside-avoid">{{ role.summary }}</p>
+                {%- endif %}
                 <ul class="mt-2 list-disc space-y-1.5 pl-5 marker:text-neutral-400 print:mt-1 print:space-y-0.5">
                   {%- for item in role.highlights %}
                   <li class="break-inside-avoid">{{ item }}</li>
@@ -123,11 +132,16 @@
       </section>
 
       <section>
-        {{ heading("Additional Experience") }}
+        {{ heading("Earlier Experience") }}
         <ul class="space-y-3 print:space-y-1">
-          {%- for job in resume.additional_experience %}
-          <li class="break-inside-avoid"><span class="font-bold text-black">{{ job.title }}</span>, {{ job.company }}, {{ job.location }}
-            {%- if job.summary %}<p>{{ job.summary }}</p>{% endif %}</li>
+          {%- for job in resume.earlier_experience %}
+          <li class="break-inside-avoid"><span class="font-bold text-black">{{ job.company }}</span>, {{ job.title }}, <span class="whitespace-nowrap">{{ job.dates }}</span>: {{ job.summary }}</li>
+          {%- endfor %}
+        </ul>
+        <h3 class="mt-6 mb-2 font-bold break-after-avoid print:mt-2 print:mb-0.5">Before 2011</h3>
+        <ul class="space-y-1 print:space-y-0">
+          {%- for job in resume.before_2011 %}
+          <li class="break-inside-avoid">{{ job.title }}, {{ job.company }}</li>
           {%- endfor %}
         </ul>
       </section>
