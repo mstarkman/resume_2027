@@ -205,21 +205,27 @@ education:
     school: University of Pittsburgh
     location: Pittsburgh, PA
 
+# Every entry here is named in the resume above or was already on the original skills list.
 skills:
-  - Ruby on Rails
-  - Ruby
-  - JavaScript
-  - TypeScript
-  - React
-  - Databases
-  - SQL
-  - Terraform
-  - CI/CD
+  - group: Languages
+    items: [Ruby, JavaScript, SQL, TypeScript]
+  - group: Back end
+    items: [Ruby on Rails, GraphQL]
+  - group: Front end
+    items: [React, Redux, Apollo Client, HTML/CSS]
+  - group: Databases
+    items: [PostgreSQL, query and performance tuning]
+  - group: Cloud and delivery
+    items: [AWS, Heroku, Docker, Terraform, CI/CD]
+  - group: Reliability
+    items: [Datadog, incident response]
+  - group: AI tools
+    items: [Claude Code]
 
 volunteer:
-  - title: Board of Trustees - Area Steward
-    organization: The ManKind Project
-  - title: Board of Trustees Member - I-Group Co-Chair
-    organization: The ManKind Project of Philadelphia
-  - title: Board of Trustees Member - Area Administrator
-    organization: The ManKind Project of Philadelphia
+  - organization: The ManKind Project
+    title: Board of Trustees
+    roles: [Area Steward]
+  - organization: The ManKind Project of Philadelphia
+    title: Board of Trustees Member
+    roles: [I-Group Co-Chair, Area Administrator]

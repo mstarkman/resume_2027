@@ -10,7 +10,9 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({
     "src/robots.txt": "robots.txt",
-    "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": "fonts/inter.woff2",
+    "src/icons": ".",
+    "node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2":
+      "fonts/hanken-grotesk.woff2",
   });
 
   // Tailwind writes the CSS straight to _site; reload the browser when it does.

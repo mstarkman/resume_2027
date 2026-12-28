@@ -22,8 +22,7 @@ try {
   await page.evaluate(() => document.fonts.ready);
   await page.pdf({
     path: path.join(site, contact.pdf),
-    format: "Letter",
-    margin: { top: "0.55in", bottom: "0.65in", left: "0.7in", right: "0.7in" },
+    preferCSSPageSize: true, // page size and margins are in src/css/site.css
     tagged: true,
     displayHeaderFooter: true,
     headerTemplate: "<span></span>",
