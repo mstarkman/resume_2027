@@ -1,6 +1,6 @@
 # Resume
 
-Mark Starkman's resume, at <https://resume-2027.markstarkman.com>. One YAML file becomes a static page and a downloadable PDF, built with [Eleventy](https://www.11ty.dev), [Tailwind CSS](https://tailwindcss.com) and [Playwright](https://playwright.dev).
+Mark Starkman's resume, at <https://resume.markstarkman.com>. One YAML file becomes a static page and a downloadable PDF, built with [Eleventy](https://www.11ty.dev), [Tailwind CSS](https://tailwindcss.com) and [Playwright](https://playwright.dev).
 
 ## Getting started
 
@@ -25,7 +25,7 @@ Email, phone and the PDF link are encoded in the HTML and appear when a visitor 
 
 ## Previews
 
-Each pull request gets its own copy of the site at `https://<PR number>.resume-2027.markstarkman.com`, with a fake email and phone. Coolify's GitHub App builds it, posts the link on the PR, and removes it when the PR closes.
+Each pull request gets its own copy of the site at `https://<PR number>.resume.markstarkman.com`, with a fake email and phone. Coolify's GitHub App builds it, posts the link on the PR, and removes it when the PR closes.
 
 ## Deployment
 
