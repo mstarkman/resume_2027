@@ -14,30 +14,57 @@
   <h2 class="mb-6 text-2xl font-bold text-brand break-after-avoid print:mb-2 print:text-xl">{{ text }}</h2>
   {%- endmacro %}
   {%- macro panelHeading(text) %}
-  <h2 class="mb-2 text-lg font-bold print:text-xl print:text-brand break-after-avoid">{{ text }}</h2>
+  <h2 class="mb-2 text-lg font-bold wide:mb-1 print:text-xl print:text-brand break-after-avoid">{{ text }}</h2>
   {%- endmacro %}
-  <body class="bg-white leading-relaxed text-neutral-800 antialiased wide:grid wide:min-h-screen wide:grid-cols-[19rem_minmax(0,1fr)] wide:grid-rows-[auto_1fr] print:leading-snug">
-    <header class="bg-brand px-6 py-10 text-white sm:px-10 wide:px-9 wide:pt-16 wide:pb-0 print:flex print:items-center print:justify-between print:px-[0.7in] print:py-[0.4in]">
-      <div>
-        <h1 class="text-5xl leading-none font-bold tracking-tight">{{ resume.name }}</h1>
-        <p class="mt-4 text-xl print:mt-2">{{ resume.title }}</p>
-      </div>
-      <div class="mt-4 grid justify-items-start gap-3 print:mt-0 print:justify-items-end print:gap-0">
-        <span>{{ resume.location }}</span>
-        <a href="{{ resume.linkedin }}">{{ resume.linkedin | replace("https://www.", "") }}</a>
-        {%- if contact.email and contact.phone %}
-        <button id="reveal" type="button" class="mt-1 cursor-pointer rounded-md border border-white px-3.5 py-2.5 font-bold hover:bg-white hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white print:hidden">Show contact info and PDF</button>
-        <span id="contact" hidden tabindex="-1" class="grid justify-items-start gap-3 outline-none [&[hidden]]:hidden print:justify-items-end print:gap-0" data-e="{{ contact.email | obscure }}" data-p="{{ contact.phone | obscure }}" data-f="{{ contact.pdf | obscure }}">
-          <a id="email"></a>
-          <a id="phone"></a>
-          <a id="pdf" download class="mt-1 rounded-md border border-white bg-white px-3.5 py-2.5 font-bold text-brand no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white print:hidden">Download PDF</a>
-        </span>
-        <noscript>Turn on JavaScript to see my email and phone, or message me on LinkedIn.</noscript>
-        {%- endif %}
-      </div>
-    </header>
+  <body class="bg-white leading-relaxed text-neutral-800 antialiased flex flex-col wide:grid wide:grid-cols-[19rem_minmax(0,1fr)] wide:items-start print:leading-snug">
+    {#- On wide screens the header and aside form one panel that stays put while the resume scrolls.
+        Everywhere else the wrapper disappears, and the order-* classes put the resume between them. #}
+    <div class="contents wide:sticky wide:top-0 wide:block wide:h-screen wide:overflow-y-auto wide:bg-brand">
+      <header class="order-1 bg-brand px-6 py-10 text-white sm:px-10 wide:px-9 wide:pt-10 wide:pb-0 print:flex print:items-center print:justify-between print:px-[0.7in] print:py-[0.4in]">
+        <div>
+          <h1 class="text-5xl leading-none wide:text-[2.75rem] font-bold tracking-tight">{{ resume.name }}</h1>
+          <p class="mt-4 text-xl print:mt-2">{{ resume.title }}</p>
+        </div>
+        <div class="mt-4 grid justify-items-start gap-3 wide:gap-2 print:mt-0 print:justify-items-end print:gap-0">
+          <span>{{ resume.location }}</span>
+          <a href="{{ resume.linkedin }}">{{ resume.linkedin | replace("https://www.", "") }}</a>
+          {%- if contact.email and contact.phone %}
+          <button id="reveal" type="button" class="mt-1 cursor-pointer rounded-md border border-white px-3.5 py-2.5 font-bold hover:bg-white hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white print:hidden">Show contact info and PDF</button>
+          <span id="contact" hidden tabindex="-1" class="grid justify-items-start gap-3 outline-none wide:gap-2 [&[hidden]]:hidden print:justify-items-end print:gap-0" data-e="{{ contact.email | obscure }}" data-p="{{ contact.phone | obscure }}" data-f="{{ contact.pdf | obscure }}">
+            <a id="email"></a>
+            <a id="phone"></a>
+            <a id="pdf" download class="mt-1 rounded-md border border-white bg-white px-3.5 py-2.5 font-bold text-brand no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white print:hidden">Download PDF</a>
+          </span>
+          <noscript>Turn on JavaScript to see my email and phone, or message me on LinkedIn.</noscript>
+          {%- endif %}
+        </div>
+      </header>
 
-    <main class="max-w-4xl space-y-12 px-6 py-10 sm:px-10 wide:col-start-2 wide:row-span-2 wide:row-start-1 wide:px-16 wide:py-16 print:max-w-none print:space-y-5 print:px-[0.7in] print:pt-6 print:pb-0">
+      <aside class="order-3 space-y-8 bg-brand px-6 py-10 wide:space-y-5 wide:pt-7 wide:text-[0.9375rem] wide:leading-normal text-white sm:px-10 wide:px-9 wide:pb-8 print:space-y-5 print:bg-transparent print:px-[0.7in] print:pt-5 print:pb-0 print:text-neutral-800">
+        <section class="break-inside-avoid">
+          {{ panelHeading("Technical Skills") }}
+          <p>{{ resume.skills | join(", ") }}</p>
+        </section>
+
+        <section class="break-inside-avoid">
+          {{ panelHeading("Education") }}
+          {%- for school in resume.education %}
+          <p><span class="font-bold">{{ school.degree }}</span>, {{ school.school }}, {{ school.location }}</p>
+          {%- endfor %}
+        </section>
+
+        <section class="break-inside-avoid">
+          {{ panelHeading("Volunteer Experience") }}
+          <ul class="space-y-2 print:space-y-1">
+            {%- for role in resume.volunteer %}
+            <li><span class="font-bold">{{ role.title }}</span>, {{ role.organization }}</li>
+            {%- endfor %}
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <main class="max-w-4xl space-y-12 px-6 py-10 sm:px-10 order-2 wide:px-16 wide:py-10 print:max-w-none print:space-y-5 print:px-[0.7in] print:pt-6 print:pb-0">
       <p class="text-lg print:text-base">{{ resume.summary }}</p>
 
       <section>
@@ -77,29 +104,6 @@
         </ul>
       </section>
     </main>
-
-    <aside class="space-y-8 bg-brand px-6 py-10 text-white sm:px-10 wide:col-start-1 wide:row-start-2 wide:px-9 wide:pb-16 print:space-y-5 print:bg-transparent print:px-[0.7in] print:pt-5 print:pb-0 print:text-neutral-800">
-      <section class="break-inside-avoid">
-        {{ panelHeading("Technical Skills") }}
-        <p>{{ resume.skills | join(", ") }}</p>
-      </section>
-
-      <section class="break-inside-avoid">
-        {{ panelHeading("Education") }}
-        {%- for school in resume.education %}
-        <p><span class="font-bold">{{ school.degree }}</span>, {{ school.school }}, {{ school.location }}</p>
-        {%- endfor %}
-      </section>
-
-      <section class="break-inside-avoid">
-        {{ panelHeading("Volunteer Experience") }}
-        <ul class="space-y-2 print:space-y-1">
-          {%- for role in resume.volunteer %}
-          <li><span class="font-bold">{{ role.title }}</span>, {{ role.organization }}</li>
-          {%- endfor %}
-        </ul>
-      </section>
-    </aside>
 
     {%- if contact.email and contact.phone %}
     <script>
