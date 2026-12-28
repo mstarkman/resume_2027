@@ -211,13 +211,13 @@ skills:
   - group: Back end
     items: [Ruby on Rails, Node.js]
   - group: Front end
-    items: [React, Redux, Apollo Client, HTML/CSS]
+    items: [React, Redux, HTML/CSS]
   - group: Databases
     items: [PostgreSQL, Redis, query and performance tuning]
   - group: Cloud and delivery
     items: [AWS, Docker, Terraform, GitHub Actions, CI/CD]
   - group: Reliability
-    items: [Datadog]
+    items: [Datadog, PagerDuty]
   - group: AI tools
     items: [Claude Code]
 
