@@ -10,8 +10,8 @@
 
 @theme {
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-  /* The blue of the panel and headings. */
-  --color-brand: #123a63;
+  /* The panel and headings: oklch(45.7% 0.24 277.023). */
+  --color-brand: var(--color-indigo-700);
 }
 
 /* Screens wide enough for the panel to sit beside the resume. Never applies to paper. */
@@ -23,7 +23,7 @@
   }
 }
 
-/* Paper and the PDF: the blue band fills the top of page 1, and later pages get a normal margin. */
+/* Paper and the PDF: the colored band fills the top of page 1, and later pages get a normal margin. */
 @page {
   size: Letter;
   margin: 0.6in 0 0.65in;
