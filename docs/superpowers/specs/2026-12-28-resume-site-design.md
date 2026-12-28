@@ -2,7 +2,7 @@
 
 ## Intent
 
-A personal resume site at <https://resume-2027.markstarkman.com>. The content is kept as YAML, built to static HTML with 11ty, and styled with Tailwind. A downloadable `Mark Starkman Resume.pdf` is built from the same data. Each push to `main` deploys to Coolify, the same way lantern deploys.
+A personal resume site at <https://resume.markstarkman.com>. The content is kept as YAML, built to static HTML with 11ty, and styled with Tailwind. A downloadable `Mark Starkman Resume.pdf` is built from the same data. Each push to `main` deploys to Coolify, the same way lantern deploys.
 
 ## Goals
 
@@ -36,7 +36,7 @@ A personal resume site at <https://resume-2027.markstarkman.com>. The content is
 - **PDF:** `scripts/pdf.mjs` serves `_site/`, opens it in Playwright Chromium, clicks reveal, prints to Letter size with print CSS, and writes `_site/Mark Starkman Resume.pdf`.
 - **Docker:** stage 1 is `mcr.microsoft.com/playwright` (Node): `npm ci`, build, PDF. Stage 2 is `nginx:alpine` with `_site/` and an `nginx.conf` that adds the `X-Robots-Tag` header. Port 80, health check on `/`.
 - **CI** (`.github/workflows/ci.yml`): on PRs and pushes to `main`, `docker build` with dummy contact build args. On a push to `main` the `deploy` job runs after that passes and is a copy of lantern's.
-- **Coolify:** a new Dockerfile app on the existing server, with domain `resume-2027.markstarkman.com`, the build variables `RESUME_EMAIL` and `RESUME_PHONE`, and auto-deploy turned off.
+- **Coolify:** a new Dockerfile app on the existing server, with domain `resume.markstarkman.com`, the build variables `RESUME_EMAIL` and `RESUME_PHONE`, and auto-deploy turned off.
 - **Tooling:** `mise.toml` pins Node 24. `.gitignore` re-includes `justfile` and `mise.toml`.
 
 ## Left to the builder
