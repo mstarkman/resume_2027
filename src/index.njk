@@ -49,7 +49,10 @@
         <section class="break-inside-avoid">
           {{ panelHeading("Education") }}
           {%- for school in resume.education %}
-          <p><span class="font-bold">{{ school.degree }}</span>, {{ school.school }}, {{ school.location }}</p>
+          <p>
+            <span class="block font-bold text-balance print:inline">{{ school.degree }}</span><span class="hidden print:inline">,</span>
+            <span class="block print:inline">{{ school.school }}, <span class="whitespace-nowrap">{{ school.location }}</span></span>
+          </p>
           {%- endfor %}
         </section>
 
@@ -57,7 +60,14 @@
           {{ panelHeading("Volunteer Experience") }}
           <ul class="space-y-2 print:space-y-1">
             {%- for role in resume.volunteer %}
-            <li><span class="font-bold">{{ role.title }}</span>, {{ role.organization }}</li>
+            <li>
+              <span class="block font-bold print:inline">
+                {%- for part in role.title.split(" - ") -%}
+                  {{ " - " if not loop.first }}<span class="whitespace-nowrap print:whitespace-normal">{{ part }}</span>
+                {%- endfor -%}
+              </span><span class="hidden print:inline">,</span>
+              <span class="block text-balance print:inline">{{ role.organization }}</span>
+            </li>
             {%- endfor %}
           </ul>
         </section>
