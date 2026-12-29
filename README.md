@@ -21,6 +21,10 @@ Run `just` to see every command. `just dev` doesn't build the PDF; use `just pdf
 - **Favicon:** `src/icons/`. The `.ico` and `.png` are exported from `favicon.svg`, so replace all three together.
 - **Email and phone:** `RESUME_EMAIL` and `RESUME_PHONE`, in `.env` locally and as build variables in Coolify. This repo is public, so never commit them.
 
+## Domains
+
+`markstarkman.com` and `www.markstarkman.com` redirect here. `nginx.conf` does the redirect, and both domains must also be listed on the app in Coolify, with DNS pointing at the server.
+
 ## Privacy
 
 Email, phone and the PDF link are encoded in the HTML and appear when a visitor clicks. `robots.txt` and response headers ask all crawlers to stay away, and `nginx.conf` refuses known AI crawlers. This stops casual scraping, not a determined scraper.
